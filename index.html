@@ -519,6 +519,15 @@ body.emb .rdnav,body.emb .rdhelp,body.emb #p7.rdyp #pgame [data-a=sol],body.aren
 #pwaBar button{flex:none}
 #pwaBar .x{background:none;border:0;padding:6px;font-size:1.1rem;color:var(--mu,#7a6a58)}
 </style>
+<style>
+#rdtoast{position:fixed;inset-inline:0;bottom:90px;margin:auto;width:max-content;max-width:90%;background:#1f2937;color:#fff;padding:10px 16px;border-radius:12px;z-index:9998;opacity:0;pointer-events:none;transition:opacity .25s;text-align:center;font-size:.95rem}
+#rdtoast.show{opacity:1}
+.rdc .dn.stz{width:auto;padding:0 8px;background:#b45309;letter-spacing:1px}
+.rdhero.dly{background:linear-gradient(135deg,#1e3a8a,#6d28d9)}
+#updBar{position:fixed;inset-inline:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:9999;display:flex;align-items:center;gap:10px;background:#15803d;color:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.3);max-width:480px;margin-inline:auto}
+#updBar span{flex:1;font-size:.92rem}
+#updBar button{border:0;border-radius:10px;padding:8px 14px;font-weight:700;background:#fff;color:#15803d}
+</style>
 </head>
 <body>
 <div class="app"><aside id="sb" class="sb"></aside><div class="ov" id="ov" hidden></div>
@@ -3214,6 +3223,67 @@ const _lg=lang;
 lang=function(){_lg();drawHome();drawMenu();listRoute();const h=HASH();if(find(h.slice(7))){openPuzzle(h.slice(7));$("ttl").textContent=PP.n}};
 addEventListener("hashchange",()=>{listRoute();if(!HASH()||HASH()=="home")drawHome()});
 
+/* ===== v22: 3 hints per puzzle, stars, daily challenge ===== */
+const HNK="ready_hints_v1",STK="ready_stars_v1",DYK="ready_daily_v1",MAXH=3;
+const ldj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v&&typeof v=="object"?v:d}catch(e){return d}};
+const svj=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const hu=k=>+(ldj(HNK,{})[k]||0);
+const hset=(k,n)=>{const o=ldj(HNK,{});if(n)o[k]=n;else delete o[k];svj(HNK,o)};
+const tst=m=>{let e=$("rdtoast");if(!e){e=document.createElement("div");e.id="rdtoast";document.body.appendChild(e)}e.textContent=m;e.className="show";clearTimeout(tst.t);tst.t=setTimeout(()=>e.className="",3200)};
+let wonK=null;
+$("pgame").addEventListener("click",e=>{
+  if(!cur||EMB)return;
+  if(e.target.closest("[data-a=hint]")){
+    if($("pgame").querySelector(".rdwhy"))return;
+    const u=hu(cur.key);
+    if(u>=MAXH){e.stopImmediatePropagation();e.preventDefault();tst(A("استخدمت التلميحات الثلاثة لهذا اللغز. اضغط «إعادة» لمحاولة جديدة.","You used all 3 hints for this puzzle. Tap Reset for a fresh try."));return}
+    hset(cur.key,u+1);
+  }else if(e.target.closest("[data-a=rs]")){hset(cur.key,0);wonK=null}
+},true);
+function hlab(){
+  if(!cur||EMB)return;
+  const left=Math.max(0,MAXH-hu(cur.key));
+  $("pgame").querySelectorAll("[data-a=hint]").forEach(b=>{
+    if(!b.dataset.b)b.dataset.b=b.textContent.trim();
+    const t=b.dataset.b+" ("+left+"/"+MAXH+")";
+    if(b.textContent!==t)b.textContent=t;
+    b.style.opacity=left?"":".55"})
+}
+new MutationObserver(hlab).observe($("pgame"),{childList:true,subtree:true});
+addEventListener("hashchange",()=>{wonK=null});
+/* daily challenge */
+const dnum=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const dstr=n=>new Date(n*864e5).toISOString().slice(0,10);
+const dkey=()=>LIST[(dnum()*37+11)%LIST.length].key;
+const dst=()=>{const o=ldj(DYK,{last:"",streak:0,best:0});return{today:o.last==dstr(dnum()),cur:(o.last==dstr(dnum())||o.last==dstr(dnum()-1))?o.streak:0}};
+function dwin(){const o=ldj(DYK,{last:"",streak:0,best:0}),t=dstr(dnum());if(o.last==t)return 0;o.streak=o.last==dstr(dnum()-1)?(o.streak||0)+1:1;o.last=t;o.best=Math.max(o.best||0,o.streak);svj(DYK,o);return o.streak}
+/* win: stars + daily */
+new MutationObserver(()=>{
+  if(!cur||EMB||peeked||wonK===cur.key||!$("pgame").querySelector(".msg.ok"))return;
+  wonK=cur.key;
+  const u=hu(cur.key),st=u==0?3:u<MAXH?2:1,S=ldj(STK,{});
+  S[cur.key]=Math.max(S[cur.key]||0,st);svj(STK,S);
+  let m=A("أحسنت! ","Well done! ")+"★".repeat(st)+"☆".repeat(3-st);
+  if(cur.key==dkey()){const n=dwin();if(n)m+=A(" · 🔥 سلسلة "+n+" يوم"," · 🔥 "+n+"-day streak")}
+  tst(m);drawHome();
+}).observe($("pgame"),{childList:true,subtree:true});
+const dly=document.createElement("a");dly.className="rdhero dly";hero.before(dly);
+const _dh2=drawHome;
+drawHome=function(){_dh2();const t=dst(),p=find(dkey());dly.href="#puzzle-"+p.key;
+  dly.innerHTML=`<div><b>📅 ${A("تحدي اليوم","Daily challenge")}${t.cur?" · 🔥 "+t.cur:""}</b><small>${t.today?A("أنجزت تحدي اليوم ✅ عد غداً للحفاظ على سلسلتك","Done today ✅ come back tomorrow to keep your streak"):A("لغز جديد كل يوم: ","A new puzzle every day: ")+E(nm(p))}</small></div><span>${t.today?"✓":A("العب","Play")}</span>`};
+const _dm2=drawMenu;
+drawMenu=function(){_dm2();const a=$("sb").querySelector('a[href="#ready"]');if(a)a.insertAdjacentHTML("beforebegin",`<a href="#puzzle-${dkey()}"><span>📅</span>${A("تحدي اليوم","Daily challenge")}</a>`)};
+/* stars on cards + total */
+function decor(){
+  const S=ldj(STK,{});
+  document.querySelectorAll("a.rdc .dn").forEach(d=>{
+    const n=S[(d.parentElement.getAttribute("href")||"").slice(8)]||0;
+    if(n){const t="★".repeat(n);if(d.textContent!==t){d.textContent=t;d.classList.add("stz")}}});
+  const top=document.querySelector("#p11 .rdtop");
+  if(top){let el=top.querySelector(".rdstz");if(!el){el=document.createElement("div");el.className="small rdstz";top.appendChild(el)}
+    const tot=LIST.reduce((q,p)=>q+(S[p.key]||0),0),t="★ "+tot+" / "+LIST.length*3;if(el.textContent!==t)el.textContent=t}
+}
+["p11","pk"].forEach(id=>{const e=$(id);if(e)new MutationObserver(decor).observe(e,{childList:true,subtree:true})});
 drawHome();drawMenu();
 if(HASH()=="ready"||/^puzzle-rdy/.test(HASH())){curPid=null;route();listRoute();duelBtnUpd()}
 if(HASH()=="sj")sjDraw();
@@ -3224,7 +3294,20 @@ if(EMB)tapFix(document);else tapFix($("dv"));
 /* ===== PWA: install to home screen ===== */
 (function(){
   if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-    addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+    const had=!!navigator.serviceWorker.controller;let shown=false;
+    const ar=()=>{const b=document.getElementById('lg');return !b||b.textContent.trim()==='EN'};
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{
+      if(!had||shown)return;shown=true;
+      const u=document.createElement('div');u.id='updBar';
+      u.innerHTML='<span>'+(ar()?'يوجد تحديث جديد للعبة ✨':'A new version is available ✨')+'</span><button>'+(ar()?'تحديث':'Update')+'</button>';
+      u.querySelector('button').onclick=()=>location.reload();
+      document.body.appendChild(u);
+    });
+    addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{
+      const chk=()=>r.update().catch(()=>{});
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
+      setInterval(chk,36e5);
+    }).catch(()=>{}));
   }
   const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   if(standalone)return;
