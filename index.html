@@ -534,6 +534,10 @@ body.emb .rdnav,body.emb .rdhelp,body.emb #p7.rdyp #pgame [data-a=sol],body.aren
 #sjrs .box{background:var(--card,#fff);color:var(--tx,#222);border-radius:16px;padding:20px;max-width:380px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 #sjrs h3{margin:0 0 8px}#sjrs p{margin:0 0 4px;line-height:1.6}
 #sjrs .row{display:flex;gap:10px;margin-top:16px}#sjrs .row button{flex:1}
+#sjrs .box{position:relative}
+#sjrs .box .x{position:absolute;top:6px;inset-inline-end:6px;background:none;border:0;box-shadow:none;font-size:1.2rem;line-height:1;padding:8px 10px;color:var(--mu,#7a6a58)}
+#sjbn{border:2px solid var(--ac,#c2410c);border-radius:14px;padding:12px;margin-bottom:12px;text-align:center}
+#sjbn p{margin:2px 0}#sjbn .row{display:flex;gap:10px;margin-top:10px}#sjbn .row button{flex:1}
 </style>
 </head>
 <body>
@@ -3314,16 +3318,33 @@ function sjStore(){
 }
 setInterval(sjStore,1500);addEventListener("pagehide",sjStore);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)sjStore()});
-(function(){
-  if(EMB||window.top!==window.self)return;
-  let sv=null;try{sv=JSON.parse(localStorage.getItem(SJR)||"null")}catch(e){}
-  if(!sv||!sv.G||!sv.G.g||!Array.isArray(sv.G.sc))return;
-  const ov=document.createElement("div");ov.id="sjrs";
-  ov.innerHTML=`<div class="box"><h3>🎯 ${A("حلبة الألغاز","Puzzle Arena")}</h3><p>${A("لديك لعبة لم تكتمل","You have an unfinished game")}:</p><p><b>${E(sv.G.g.n||"")}</b></p><p>${E((sv.names||[]).join(" ⚔ "))} · ${sv.G.sc[0]} - ${sv.G.sc[1]}</p><div class="row"><button class="pri" id="sjrc">${A("متابعة","Continue")}</button><button id="sjrn">${A("لعبة جديدة","New game")}</button></div></div>`;
-  document.body.appendChild(ov);
-  $("sjrc").onclick=()=>{SJG=sv.G;SJV={v:"board",g:sv.G.g,names:sv.names||sv.G.names};ov.remove();location.hash="sj";sjDraw()};
-  $("sjrn").onclick=()=>{try{localStorage.removeItem(SJR)}catch(e){}ov.remove();location.hash="sj"};
-})();
+const sjGet=()=>{try{const v=JSON.parse(localStorage.getItem(SJR)||"null");return v&&v.G&&v.G.g&&Array.isArray(v.G.sc)?v:null}catch(e){return null}};
+const sjInfo=sv=>`<p><b>${E(sv.G.g.n||"")}</b></p><p>${E((sv.names||[]).join(" ⚔ "))} · ${sv.G.sc[0]} - ${sv.G.sc[1]}</p>`;
+const sjDrop=()=>{try{localStorage.removeItem(SJR)}catch(e){}};
+function sjGo(sv){SJG=sv.G;SJV={v:"board",g:sv.G.g,names:sv.names||sv.G.names};location.hash="sj";sjDraw()}
+if(!EMB&&window.top===window.self){
+  const sv=sjGet();
+  if(sv){
+    const ov=document.createElement("div");ov.id="sjrs";
+    ov.innerHTML=`<div class="box"><button class="x" id="sjrx" aria-label="${A("إغلاق","Close")}">✕</button><h3>🎯 ${A("حلبة الألغاز","Puzzle Arena")}</h3><p>${A("لديك لعبة لم تكتمل","You have an unfinished game")}:</p>${sjInfo(sv)}<div class="row"><button class="pri" id="sjrc">${A("متابعة","Continue")}</button><button id="sjrn">${A("لعبة جديدة","New game")}</button></div></div>`;
+    document.body.appendChild(ov);
+    $("sjrc").onclick=()=>{ov.remove();sjGo(sv)};
+    $("sjrn").onclick=()=>{sjDrop();ov.remove();location.hash="sj"};
+    $("sjrx").onclick=()=>ov.remove();
+  }
+  const _sd=sjDraw;
+  sjDraw=function(){
+    _sd();
+    const p=$("p10"),v=sjGet();
+    if(p&&SJV&&SJV.v=="list"&&v&&!p.querySelector("#sjbn"))
+      p.insertAdjacentHTML("afterbegin",`<div id="sjbn"><b>🎯 ${A("لديك لعبة محفوظة","You have a saved game")}</b>${sjInfo(v)}<div class="row"><button class="pri" id="sjbc">${A("متابعة","Continue")}</button><button id="sjbd">${A("لعبة جديدة","New game")}</button></div></div>`);
+  };
+  document.addEventListener("click",e=>{
+    if(e.target.closest("#sjbc")){const v=sjGet();if(v)sjGo(v)}
+    else if(e.target.closest("#sjbd")){sjDrop();sjDraw()}
+  });
+}
+
 drawHome();drawMenu();
 if(HASH()=="ready"||/^puzzle-rdy/.test(HASH())){curPid=null;route();listRoute();duelBtnUpd()}
 if(HASH()=="sj")sjDraw();
