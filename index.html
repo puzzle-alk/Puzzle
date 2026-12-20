@@ -528,7 +528,7 @@ body.emb .rdnav,body.emb .rdhelp,body.emb #p7.rdyp #pgame [data-a=sol],body.aren
 #updBar span{flex:1;font-size:.92rem}
 #updBar button{border:0;border-radius:10px;padding:8px 14px;font-weight:700;background:#fff;color:#15803d}
 </style>
-<script>try{if(window.top===window.self&&location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}</script>
+<script>try{if(window.top===window.self&&(location.hash||/^\?v=\d+$/.test(location.search)))history.replaceState(null,'',location.pathname+(/^\?v=\d+$/.test(location.search)?'':location.search))}catch(e){}</script>
 <style>
 #sjrs{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px}
 #sjrs .box{background:var(--card,#fff);color:var(--tx,#222);border-radius:16px;padding:20px;max-width:380px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.4)}
@@ -538,6 +538,22 @@ body.emb .rdnav,body.emb .rdhelp,body.emb #p7.rdyp #pgame [data-a=sol],body.aren
 #sjrs .box .x{position:absolute;top:6px;inset-inline-end:6px;background:none;border:0;box-shadow:none;font-size:1.2rem;line-height:1;padding:8px 10px;color:var(--mu,#7a6a58)}
 #sjbn{border:2px solid var(--ac,#c2410c);border-radius:14px;padding:12px;margin-bottom:12px;text-align:center}
 #sjbn p{margin:2px 0}#sjbn .row{display:flex;gap:10px;margin-top:10px}#sjbn .row button{flex:1}
+</style>
+<style>
+.rdhero.nw{background:linear-gradient(135deg,#047857,#0d9488)}
+.rdhero[hidden]{display:none}
+.rddot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ef4444;margin-inline-start:8px}
+.ucard{border:1px solid var(--gh,#d8cfc0);border-radius:14px;padding:12px;margin:10px 0}
+.ucard h3{margin:0 0 6px}.ucard p{margin:4px 0 8px;line-height:1.6}
+.unews h4{margin:12px 0 4px}.unews ul{margin:4px 0;padding-inline-start:22px;line-height:1.8}
+</style>
+<style>
+.afm label{display:block;margin:10px 0 3px;font-weight:600}
+.afm input[type=text],.afm textarea,.afm select,#pAd #aTok{width:100%;box-sizing:border-box;padding:8px;border-radius:8px;border:1px solid var(--gh,#d8cfc0);background:var(--bg,#fff);color:inherit;font:inherit}
+.aop{display:flex;gap:6px;align-items:center;margin:4px 0}.aop input[type=text]{flex:1;min-width:0}
+.arow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--gh,#d8cfc0)}.arow b{flex:1}
+.arow .th2{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;font-size:1.5rem}.arow .th2 img{max-width:100%;max-height:100%}
+#pAd button{margin:4px 2px}
 </style>
 </head>
 <body>
@@ -2983,8 +2999,18 @@ R(1,"🕯️",["الشموع", "Candles"],["أشعلت 10 شموع فانطفأ�
 R(1,"🥚",["سلق البيض", "Boiling eggs"],["سلق بيضة واحدة يستغرق 10 دقائق. كم يستغرق سلق 5 بيضات معاً؟", "One egg takes 10 minutes to boil. How long for 5 eggs together?"],[["10 دقائق", "10 minutes"], ["50 دقيقة", "50 minutes"], ["5 دقائق", "5 minutes"], ["20 دقيقة", "20 minutes"]],["تُسلق كلها في الوقت نفسه.", "They all boil at the same time."],["هل تسلقها واحدة واحدة؟", "Do you boil them one by one?"]);
 R(2,"💊",["الحبوب", "Pills"],["أعطاك الطبيب 3 حبوب، تأخذ حبة كل نصف ساعة. بعد كم دقيقة تنتهي؟", "A doctor gives you 3 pills, one every half hour. After how many minutes are they gone?"],[["60", "60"], ["90", "90"], ["30", "30"], ["120", "120"]],["الأولى الآن، ثم بعد 30، ثم بعد 60.", "One now, one at 30, one at 60."],["متى تأخذ الأولى؟", "When do you take the first?"]);
 R(2,"🌳",["أشجار الطريق", "Roadside trees"],["طريق طوله 100 م تُزرع الأشجار على جانب واحد منه كل 10 أمتار من أوله إلى آخره. كم شجرة؟", "Trees are planted every 10 m along one side of a 100 m road, both ends included. How many?"],[["11", "11"], ["10", "10"], ["9", "9"], ["20", "20"]],["10 مسافات تحتاج 11 شجرة.", "10 gaps need 11 trees."],["لا تنس شجرة البداية.", "Do not forget the first tree."]);
-R(3,"🏅",["الأوزان الأربعة", "Four weights"],["ما أقل عدد من الأوزان لوزن كل عدد صحيح من 1 إلى 40 كغ بميزان ذي كفتين؟", "What is the fewest weights that can weigh every whole number from 1 to 40 kg on a balance?"],[["4", "4"], ["6", "6"], ["5", "5"], ["3", "3"]],["الأوزان 1 و3 و9 و27 مع استعمال الكفتين.", "1, 3, 9 and 27, using both pans."],["يمكن وضع وزن مع الشيء الموزون.", "A weight may sit beside the object."]);
+R(3,"🏅",["الأوزان الأربعة", "Four weights"],["عندك ميزان بكفتين وعدة أحجار وزن. تضع الشيء المراد وزنه في كفة، وتضع الأحجار في أي من الكفتين حتى يتوازن الميزان. ما أقل عدد من الأحجار يكفي لوزن أي شيء وزنه عدد صحيح من الكيلوغرامات من 1 إلى 40؟", "You have a two-pan balance and some weight stones. Put the object in one pan and the stones in either pan until it balances. What is the fewest stones that can weigh any whole number of kilograms from 1 to 40?"],[["4 أحجار", "4 stones"], ["6 أحجار", "6 stones"], ["5 أحجار", "5 stones"], ["3 أحجار", "3 stones"]],["الأحجار 1 و3 و9 و27 (مجموعها 40). مثال: لوزن 2 كغ ضع حجر 3 في كفة وضع الشيء مع حجر 1 في الكفة الأخرى.", "Stones of 1, 3, 9 and 27 (total 40). Example: to weigh 2 kg, put the 3 in one pan and the object with the 1 in the other."],["يمكن وضع حجر في كفة الشيء نفسه فيُطرح من الحجر الآخر.", "A stone may sit in the object's pan, so it is subtracted."]);
 R(3,"🐜",["مجموع الأعداد", "Sum to 100"],["ما مجموع الأعداد من 1 إلى 100؟", "What is the sum of the numbers from 1 to 100?"],[["5050", "5050"], ["5000", "5000"], ["5500", "5500"], ["10100", "10100"]],["50 زوجاً مجموع كل منها 101.", "50 pairs, each summing to 101."],["اجمع الأول مع الأخير.", "Pair the first with the last."]);
+R(2,"⏰",["الساعة الدقاقة","The striking clock"],["ساعة تدق 3 دقات في 6 ثوانٍ (من بداية الدقة الأولى إلى بداية الأخيرة). كم ثانية تحتاج لتدق 5 دقات بالإيقاع نفسه؟","A clock strikes 3 times in 6 seconds (from the start of the first strike to the start of the last). How long does it take to strike 5 times at the same pace?"],[["12 ثانية","12 seconds"],["10 ثوانٍ","10 seconds"],["15 ثانية","15 seconds"],["8 ثوانٍ","8 seconds"]],["بين كل دقتين 3 ثوانٍ، و5 دقات فيها 4 فواصل = 12 ثانية.","Each gap is 3 s, and 5 strikes have 4 gaps = 12 s."],["عُدّ الفواصل بين الدقات لا الدقات.","Count the gaps, not the strikes."]);
+R(2,"🔢",["المتتالية","The sequence"],["ما العدد التالي: 2، 6، 12، 20، 30، ...؟","What comes next: 2, 6, 12, 20, 30, ...?"],[["42","42"],["40","40"],["36","36"],["44","44"]],["الفروق 4 و6 و8 و10 ثم 12، فيكون 30 + 12 = 42.","The gaps are 4, 6, 8, 10, then 12: 30 + 12 = 42."],["انظر إلى الفرق بين كل عددين متتاليين.","Look at the gap between neighbours."]);
+R(1,"🌀",["الأعداد المتسلسلة","Number chain"],["ما العدد التالي: 1، 1، 2، 3، 5، 8، ...؟","What comes next: 1, 1, 2, 3, 5, 8, ...?"],[["13","13"],["11","11"],["12","12"],["16","16"]],["كل عدد هو مجموع العددين قبله: 5 + 8 = 13.","Each number is the sum of the two before it: 5 + 8 = 13."],["اجمع آخر عددين.","Add the last two."]);
+R(2,"🐸",["الضفدع في البئر","The frog in the well"],["ضفدع في بئر عمقه 10 م، يصعد 3 م في النهار وينزلق 2 م في الليل. في أي يوم يخرج من البئر؟","A frog is in a 10 m well. It climbs 3 m by day and slips back 2 m at night. On which day does it get out?"],[["اليوم الثامن","The 8th day"],["اليوم العاشر","The 10th day"],["اليوم السابع","The 7th day"],["اليوم التاسع","The 9th day"]],["بعد 7 أيام وليالٍ يكون على ارتفاع 7 م، وفي نهار الثامن يصعد 3 م فيخرج قبل أن ينزلق.","After 7 days and nights it is at 7 m; on day 8 it climbs 3 m and is out before slipping."],["في آخر يوم لا ينزلق لأنه خرج.","On the last day it does not slip back."]);
+R(3,"🎂",["قطع الكعكة","Cutting the cake"],["ما أكبر عدد من القطع يمكن الحصول عليه من كعكة دائرية مسطحة بثلاث قطعات مستقيمة؟","What is the most pieces you can get from a flat round cake with three straight cuts?"],[["7","7"],["6","6"],["8","8"],["9","9"]],["إذا تقاطعت القطعات الثلاث في ثلاث نقاط مختلفة داخل الكعكة نحصل على 7 قطع.","If the three cuts cross each other at three different points inside, you get 7 pieces."],["اجعل كل قطعة تقطع القطعتين الأخريين.","Make each cut cross the other two."]);
+R(2,"🐔",["الدجاج والأرانب","Hens and rabbits"],["في حظيرة دجاج وأرانب، عدد الرؤوس 10 وعدد الأرجل 28. كم عدد الأرانب؟","A pen holds hens and rabbits: 10 heads and 28 legs. How many rabbits?"],[["4","4"],["6","6"],["3","3"],["5","5"]],["لو كانت كلها دجاجاً لكانت الأرجل 20، والزيادة 8 أرجل تعني 4 أرانب (رجلان زائدتان لكل أرنب).","If all were hens there would be 20 legs; the extra 8 mean 4 rabbits (2 extra legs each)."],["افترض أولاً أنها كلها دجاج.","First assume they are all hens."]);
+R(1,"👨‍👦",["عمر الابن","The son's age"],["عمر الأب 4 أضعاف عمر ابنه، ومجموع عمريهما 40 سنة. كم عمر الابن؟","A father is 4 times as old as his son, and their ages add up to 40. How old is the son?"],[["8","8"],["10","10"],["4","4"],["16","16"]],["الابن جزء والأب 4 أجزاء، فالأجزاء الخمسة = 40 والجزء = 8.","The son is 1 part and the father 4, so 5 parts = 40 and 1 part = 8."],["ارسم الابن جزءاً واحداً.","Treat the son as one part."]);
+R(3,"⚖️",["الكرة الأثقل","The heavy ball"],["عندك 9 كرات متشابهة إحداها أثقل من الباقي، وميزان بكفتين. ما أقل عدد مرات الوزن التي تضمن بها معرفة الكرة الأثقل؟","You have 9 identical balls, one heavier than the rest, and a two-pan balance. What is the fewest weighings that guarantees finding the heavy one?"],[["2","2"],["3","3"],["4","4"],["1","1"]],["قسّمها 3 مجموعات من 3: الوزنة الأولى تحدد المجموعة، والثانية تحدد الكرة.","Split into 3 groups of 3: the first weighing finds the group, the second finds the ball."],["قسّمها إلى 3 مجموعات لا إلى 2.","Split into 3 groups, not 2."]);
+R(2,"📖",["ثمن الكتاب","The book's price"],["ثمن كتاب يساوي 10 دنانير مضافاً إليها نصف ثمنه. كم ثمنه؟","A book costs 10 dinars plus half of its own price. What is its price?"],[["20 ديناراً","20 dinars"],["15 ديناراً","15 dinars"],["10 دنانير","10 dinars"],["25 ديناراً","25 dinars"]],["نصف الثمن = 10، فالثمن كله 20.","Half the price is 10, so the price is 20."],["ماذا تمثّل الـ10 دنانير؟","What do the 10 dinars stand for?"]);
+R(2,"🎲",["حجر النرد","The die"],["في حجر نرد عادي مجموع كل وجهين متقابلين 7. إذا ظهر 6 في الأعلى، فما مجموع الأرقام على الأوجه الجانبية الأربعة؟","On a standard die opposite faces add up to 7. If 6 is on top, what is the total of the four side faces?"],[["14","14"],["15","15"],["16","16"],["12","12"]],["الوجه السفلي 1، فتبقى 2 و3 و4 و5 ومجموعها 14.","The bottom is 1, leaving 2, 3, 4 and 5: total 14."],["ما الرقم المقابل للـ6؟","What is opposite the 6?"]);
 const JG=[["jg1",[3,5],4,1,"أربعة لترات","Four litres"],["jg2",[4,9],6,2,"ستة لترات","Six litres"],["jg3",[5,7],6,3,"التحدي الصعب","The hard one"],["jg4",[3,7],5,2,"خمسة لترات","Five litres"],["jg5",[6,10,15],7,3,"ثلاثة أباريق","Three jugs"],["jg6",[2,5],1,1,"لتر واحد","One litre"],["jg7",[5,8],3,1,"ثلاثة لترات","Three litres"],["jg8",[4,7],2,2,"لتران","Two litres"],["jg9",[5,9],2,2,"أباريق صغيرة","Small jugs"],["jg10",[5,8,13],9,3,"ثلاثة أباريق (2)","Three jugs (2)"],["jg11",[9,13],2,3,"التحدي الأكبر","The big challenge"]];
 JG.forEach(([id,caps,target,d,a,e])=>{if(jugSolve(caps,target)<0)return;add({id,c:"jg",d,ic:"💧",caps,target,nm:[a,e],
  req:[`اجعل أحد الأباريق يحتوي على ${target==1?"لتراً واحداً":target==2?"لترين":target+" لترات"} بالضبط. السعات: ${caps.join(" و ")} لترات.\n💧 يملأ الإبريق، 🗑 يفرغه، A→B يصب من A إلى B.`,`Get exactly ${target} litres into one jug. Capacities: ${caps.join(", ")} litres.\n💧 fills, 🗑 empties, A→B pours from A into B.`]})});
@@ -3277,7 +3303,7 @@ addEventListener("hashchange",()=>{wonK=null});
 /* daily challenge */
 const dnum=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const dstr=n=>new Date(n*864e5).toISOString().slice(0,10);
-const dkey=()=>LIST[(dnum()*37+11)%LIST.length].key;
+const BASE_N=LIST.length,dkey=()=>LIST[(dnum()*37+11)%BASE_N].key;
 const dst=()=>{const o=ldj(DYK,{last:"",streak:0,best:0});return{today:o.last==dstr(dnum()),cur:(o.last==dstr(dnum())||o.last==dstr(dnum()-1))?o.streak:0}};
 function dwin(){const o=ldj(DYK,{last:"",streak:0,best:0}),t=dstr(dnum());if(o.last==t)return 0;o.streak=o.last==dstr(dnum()-1)?(o.streak||0)+1:1;o.last=t;o.best=Math.max(o.best||0,o.streak);svj(DYK,o);return o.streak}
 /* win: stars + daily */
@@ -3345,6 +3371,162 @@ if(!EMB&&window.top===window.self){
   });
 }
 
+/* ===== v23: updates page (what's new + update check + install) ===== */
+const APP_VER="2026.12.21";
+if(!EMB&&window.top===window.self){
+const NEWS=[
+ {v:APP_VER,ar:["ألغاز جديدة تصلك تلقائياً من الموقع دون الحاجة لتحديث التطبيق."],en:["New puzzles now arrive automatically, no app update needed."]},
+ {v:"2026.12.20",ar:["ألغاز ذكاء جديدة: أُضيف 10 ألغاز ذهنية بمستويات مختلفة.","تم توضيح سؤال لغز «الأوزان الأربعة» وشرح حلّه.","صفحة «التحديثات» الجديدة: اعرف ما الجديد، وتحقق من وجود تحديث، وثبّت التطبيق."],en:["New brain teasers: 10 new riddles at different levels.","The “Four weights” question is now clearer, with a better explanation.","New “Updates” page: see what's new, check for updates and install the app."]},
+ {v:"",ar:["ثلاثة تلميحات متدرجة لكل لغز، وكل تلميح يعطيك الخطوة التالية من وضعك الحالي.","نجوم لكل لغز، وتحدي اليوم مع سلسلة الأيام 🔥.","حلبة الألغاز تحفظ تقدمك وتعرض نافذة المتابعة عند العودة.","تفتح اللعبة دائماً على الصفحة الرئيسية."],en:["Three progressive hints per puzzle, each giving the next step from where you are.","Stars for every puzzle and a daily challenge with a 🔥 streak.","The Puzzle Arena saves your progress and offers to continue when you return.","The game always opens on the home page."]}
+];
+try{if(localStorage.getItem("rd_seen_ver")===null)localStorage.setItem("rd_seen_ver",localStorage.length?"0":APP_VER)}catch(e){}
+const unseen=()=>{try{const v=localStorage.getItem("rd_seen_ver");return v!==null&&v!==APP_VER}catch(e){return false}};
+const pU=document.createElement("section");pU.className="card";pU.id="pU";pU.hidden=true;$("p10").after(pU);
+const chkUpd=async()=>{try{const r=await fetch("index.html?_="+Date.now(),{cache:"no-store"});const m=(await r.text()).match(/const APP_VER="([^"]+)"/);return m?m[1]:null}catch(e){return null}};
+const insCard=()=>{
+  const st=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  return `<h3>📲 ${A("تثبيت التطبيق","Install the app")}</h3>`+(st?`<p>✅ ${A("التطبيق مثبّت على جهازك.","The app is installed on your device.")}</p>`
+   :window.__bip?`<p>${A("ثبّت اللعبة على الشاشة الرئيسية لتفتح كتطبيق وتعمل بدون إنترنت.","Install the game on your home screen to open it like an app, even offline.")}</p><button class="pri" id="uIns">📲 ${A("تثبيت الآن","Install now")}</button>`
+   :`<p>${ios?A("في سفاري: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».","In Safari: tap Share ⬆️ then “Add to Home Screen”."):A("من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».","From the browser menu ⋮ choose “Install app” or “Add to Home screen”.")}</p>`)};
+function drawUpd(){
+  try{localStorage.setItem("rd_seen_ver",APP_VER)}catch(e){}
+  const news=NEWS.map(n=>`<div class="unews"><h4>${n.v?A("النسخة ","Version ")+n.v:A("التحديث السابق","Previous update")}</h4><ul>${(L=="ar"?n.ar:n.en).map(x=>`<li>${E(x)}</li>`).join("")}</ul></div>`).join("");
+  pU.innerHTML=`<h2 style="margin:0 0 4px">🆕 ${A("التحديثات","Updates")}</h2><div class="ucard" id="uSt"><h3>🔄 ${A("حالة التحديث","Update status")}</h3><p>${A("جارٍ التحقق…","Checking…")}</p></div><div class="ucard" id="uIn">${insCard()}</div><h3 style="margin:14px 0 0">${A("ما الجديد","What's new")}</h3>${news}<p id="uVer" style="text-align:center;color:var(--mu,#7a6a58);font-size:.85rem;margin-top:16px">${A("النسخة ","Version ")}${APP_VER}</p>`;
+  chkUpd().then(v=>{const b=$("uSt");if(!b)return;
+    b.innerHTML=`<h3>🔄 ${A("حالة التحديث","Update status")}</h3>`+(v===null?`<p>${A("تعذّر التحقق الآن. تأكد من اتصالك بالإنترنت.","Couldn't check right now. Make sure you're online.")}</p>`
+     :v===APP_VER?`<p>✅ <b>${A("تم التحديث","Updated")}</b> — ${A("أنت تستخدم أحدث نسخة","you have the latest version")} (${APP_VER})</p>`
+     :`<p>🔔 ${A("يوجد تحديث جديد متاح.","A new update is available.")}</p><button class="pri" id="uUpd">${A("تحديث الآن","Update now")}</button>`)});
+  drawHome();drawMenu();
+}
+addEventListener("hashchange",()=>{const u=HASH()=="updates";pU.hidden=!u;if(u){$("p5").hidden=true;$("ttl").textContent=A("التحديثات","Updates");drawUpd()}});
+addEventListener("bipready",()=>{const c=$("uIn");if(c&&!pU.hidden)c.innerHTML=insCard()});
+document.addEventListener("click",e=>{
+  if(e.target.closest("#uUpd")){try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update())}catch(x){}setTimeout(()=>{location.href=location.pathname+"?v="+Date.now()},300)}
+  else if(e.target.closest("#uIns")){const b=window.__bip;if(b){b.prompt();Promise.resolve(b.userChoice).catch(()=>{}).then(()=>{window.__bip=null;const c=$("uIn");if(c)c.innerHTML=insCard()})}}
+});
+const _dm3=drawMenu;
+drawMenu=function(){_dm3();const g=$("sb").querySelector('a[href="#get"]');if(g)g.insertAdjacentHTML("beforebegin",`<a href="#updates" class="${HASH()=="updates"?"on":""}"><span>🆕</span>${A("التحديثات","Updates")}${unseen()?'<i class="rddot"></i>':""}</a>`)};
+const nw=document.createElement("a");nw.className="rdhero nw";nw.href="#updates";dly.before(nw);
+const _dh3=drawHome;
+drawHome=function(){_dh3();const u=unseen();nw.hidden=!u;if(u)nw.innerHTML=`<div><b>🆕 ${A("ما الجديد في اللعبة","What's new")}</b><small>${A("تم تحديث اللعبة. اضغط لتعرف ما أُضيف","The game was updated. Tap to see what was added")}</small></div><span>${A("اقرأ","Read")}</span>`};
+}
+/* ===== v24: custom ready puzzles shared through puzzles.json on GitHub ===== */
+const GH={o:"puzzle-alk",r:"Puzzle",f:"puzzles.json",b:"main"},CUK="rd_custom_v1",DRK="rd_admin_draft",TKK="rd_gh_tok";
+const RAW=`https://raw.githubusercontent.com/${GH.o}/${GH.r}/${GH.b}/${GH.f}`,API=`https://api.github.com/repos/${GH.o}/${GH.r}/contents/${GH.f}`;
+const cs=(v,n)=>String(v==null?"":v).slice(0,n);
+const pr=(a,n)=>{a=Array.isArray(a)?a:[a,""];const x=cs(a[0],n).trim();return[x,cs(a[1],n).trim()||x]};
+function cuMake(it){
+  if(!it||typeof it!="object"||!it.id)return null;
+  const o=(Array.isArray(it.o)?it.o:[]).map(a=>pr(a,80)).filter(a=>a[0]).slice(0,4),q=pr(it.q,400),n=pr(it.nm,60);
+  if(o.length<2||!q[0]||!n[0])return null;
+  const img=typeof it.img=="string"&&/^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+\/=]+$/.test(it.img)?it.img:"";
+  const id="cu_"+cs(it.id,24).replace(/\W/g,"");
+  return{id,key:"rdy"+id,c:"rd",d:Math.min(3,Math.max(1,Math.round(+it.d)||1)),custom:1,
+    ic:img?`<img src="${img}" alt="" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:8px">`:E(cs(it.ic||"🧠",8)),
+    nm:n,req:q,o,why:pr(it.why,500),hint:pr(it.hint,200)[0]?pr(it.hint,200):["فكّر مرة أخرى في صياغة السؤال.","Re-read the question carefully."]}}
+const cuLoad=()=>{try{const v=JSON.parse(localStorage.getItem(CUK)||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}};
+function cuApply(items){for(let i=LIST.length-1;i>=0;i--)if(LIST[i].custom)LIST.splice(i,1);(items||[]).forEach(it=>{const p=cuMake(it);if(p)LIST.push(p)})}
+if(!EMB&&window.top===window.self){
+  cuApply(cuLoad());
+  fetch(RAW+"?_="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
+    if(!j||!Array.isArray(j.items))return;
+    const a=JSON.stringify(j.items);if(a===localStorage.getItem(CUK))return;
+    localStorage.setItem(CUK,a);cuApply(j.items);
+    if(["","ready"].includes(HASH()))dispatchEvent(new HashChangeEvent("hashchange"));
+    drawHome()}).catch(()=>{});
+}
+/* admin editor (hidden: tap the version number 5 times on the Updates page) */
+if(!EMB&&window.top===window.self){
+const pAd=document.createElement("section");pAd.className="card";pAd.id="pAd";pAd.hidden=true;$("p10").after(pAd);
+const isAdm=()=>{try{return localStorage.getItem("rd_admin")=="1"}catch(e){return false}};
+const ADM={items:[],sha:null,ed:null,img:"",msg:"",draft:false,loaded:false};
+const hdr=t=>({Authorization:"Bearer "+t,Accept:"application/vnd.github+json"});
+const saveDraft=()=>{try{localStorage.setItem(DRK,JSON.stringify(ADM.items))}catch(e){}};
+async function ghGet(t){
+  const r=await fetch(API+"?ref="+GH.b+"&_="+Date.now(),{headers:hdr(t),cache:"no-store"});
+  if(r.status==404)return{items:[],sha:null};
+  if(!r.ok)throw new Error(r.status);
+  const j=await r.json();let items=[];
+  try{items=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\s/g,"")))) ).items||[]}catch(e){}
+  return{items,sha:j.sha}}
+async function admInit(){
+  let dr=null;try{dr=localStorage.getItem(DRK)}catch(e){}
+  const tok=localStorage.getItem(TKK);
+  if(dr){try{ADM.items=JSON.parse(dr);ADM.draft=true}catch(e){ADM.items=cuLoad()}}else ADM.items=cuLoad();
+  drawAdm();
+  if(tok&&!ADM.draft){try{const g=await ghGet(tok);ADM.items=g.items;ADM.sha=g.sha;drawAdm()}catch(e){}}
+}
+const fv=(a,i)=>E((Array.isArray(a)?a[i]:"")||"");
+function formHtml(it){
+  const o=[...(it.o||[])];while(o.length<4)o.push(["",""]);
+  return `<div class="ucard afm"><h3>${it.id?"✏️ تعديل لغز":"➕ لغز جديد"}</h3>
+<label>اسم اللغز (عربي)</label><input type="text" id="aNa" value="${fv(it.nm,0)}" maxlength="60">
+<label>Name (English – اختياري)</label><input type="text" id="aNe" value="${fv(it.nm,1)}" maxlength="60">
+<label>الصورة: إيموجي أو صورة من جهازك</label>
+<div class="aop"><input type="text" id="aIc" value="${E(it.ic||"🧠")}" maxlength="4" style="max-width:80px;font-size:1.4rem;flex:none"><span id="aPv">${ADM.img?`<img src="${ADM.img}" style="width:44px;height:44px;border-radius:8px">`:""}</span></div>
+<input type="file" id="aImg" accept="image/*"> <button data-ad="noimg">إزالة الصورة</button>
+<label>مستوى الصعوبة</label><select id="aD">${[1,2,3].map(n=>`<option value="${n}"${(+it.d||1)==n?" selected":""}>${["","سهل ★","متوسط ★★","صعب ★★★"][n]}</option>`).join("")}</select>
+<label>السؤال (عربي)</label><textarea id="aQa" rows="3" maxlength="400">${fv(it.q,0)}</textarea>
+<label>Question (English – اختياري)</label><textarea id="aQe" rows="2" maxlength="400">${fv(it.q,1)}</textarea>
+<label>الخيارات (حدّد الدائرة بجانب الإجابة الصحيحة)</label>
+${[0,1,2,3].map(i=>`<div class="aop"><input type="radio" name="aC" value="${i}"${i==0?" checked":""}><input type="text" id="aOa${i}" value="${fv(o[i],0)}" placeholder="الخيار ${i+1}" maxlength="80"><input type="text" id="aOe${i}" value="${fv(o[i],1)}" placeholder="English" maxlength="80"></div>`).join("")}
+<label>شرح الحل (عربي / English)</label><textarea id="aWa" rows="2" maxlength="500">${fv(it.why,0)}</textarea><textarea id="aWe" rows="2" maxlength="500" placeholder="English">${fv(it.why,1)}</textarea>
+<label>التلميح (عربي / English)</label><input type="text" id="aHa" value="${fv(it.hint,0)}" maxlength="200"><input type="text" id="aHe" value="${fv(it.hint,1)}" maxlength="200" placeholder="English" style="margin-top:6px">
+<div style="margin-top:12px"><button class="pri" data-ad="save">💾 حفظ اللغز</button><button data-ad="cancel">إلغاء</button></div></div>`}
+function drawAdm(){
+  if(!isAdm()){location.hash="";return}
+  const tok=localStorage.getItem(TKK)||"";let h=`<h2 style="margin:0 0 6px">🛠️ إدارة الألغاز</h2>`;
+  if(ADM.msg){h+=`<div class="ucard">${E(ADM.msg)}</div>`;ADM.msg=""}
+  if(ADM.ed)h+=formHtml(ADM.ed);
+  else{
+    h+=`<div class="ucard"><h3>🔑 النشر لجميع المستخدمين</h3>${tok?`<p>✅ التوكن محفوظ على هذا الجهاز فقط.</p><button data-ad="tokdel">حذف التوكن</button>`:`<p>الصق توكن GitHub (صلاحية Contents: Read and write لهذا المستودع فقط):</p><input id="aTok" type="password" placeholder="github_pat_..."><button class="pri" data-ad="toksave">حفظ التوكن</button>`}</div>`;
+    h+=`<div class="ucard"><h3>🧩 الألغاز المضافة (${ADM.items.length})</h3>${ADM.draft?"<p>⚠️ لديك تغييرات غير منشورة.</p>":""}${ADM.items.map(it=>{const q=cuMake(it);return `<div class="arow"><span class="th2">${q?q.ic:"⚠️"}</span><b>${E(pr(it.nm,60)[0]||"—")}</b><span>${"★".repeat(Math.min(3,Math.max(1,+it.d||1)))}</span><button data-ad="edit" data-i="${E(it.id)}">تعديل</button><button data-ad="del" data-i="${E(it.id)}">حذف</button></div>`}).join("")||"<p>لا توجد ألغاز بعد.</p>"}<div style="margin-top:10px"><button class="pri" data-ad="new">➕ لغز جديد</button><button data-ad="pub">🚀 نشر للجميع</button><button data-ad="exp">⬇️ تصدير puzzles.json</button><button data-ad="reload">↺ تحميل من الموقع</button></div></div><button data-ad="off">إيقاف وضع الإدارة</button>`}
+  pAd.innerHTML=h}
+function admImg(f){return new Promise(res=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const c=document.createElement("canvas"),n=128,m=Math.min(im.width,im.height);c.width=c.height=n;c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,n,n);URL.revokeObjectURL(u);res(c.toDataURL("image/webp",.82))};im.onerror=()=>res("");im.src=u})}
+function admSave(){
+  const g=i=>$(i).value.trim(),nmA=g("aNa"),qA=g("aQa");
+  const opts=[0,1,2,3].map(i=>({a:g("aOa"+i),e:g("aOe"+i),i})).filter(x=>x.a);
+  const ci=+(document.querySelector("input[name=aC]:checked")||{value:0}).value;
+  if(!nmA||!qA)return tst("اكتب اسم اللغز والسؤال.");
+  if(opts.length<2)return tst("أضف خيارين على الأقل.");
+  const cor=opts.find(x=>x.i==ci);if(!cor)return tst("حدّد إجابة صحيحة بين الخيارات المكتوبة.");
+  const it={id:ADM.ed.id||Date.now().toString(36),d:+$("aD").value,ic:g("aIc")||"🧠",img:ADM.img||"",nm:[nmA,g("aNe")],q:[qA,g("aQe")],o:[cor,...opts.filter(x=>x!==cor)].map(x=>[x.a,x.e]),why:[g("aWa"),g("aWe")],hint:[g("aHa"),g("aHe")]};
+  const k=ADM.items.findIndex(x=>x.id==it.id);k<0?ADM.items.push(it):ADM.items[k]=it;
+  ADM.ed=null;ADM.draft=true;saveDraft();ADM.msg="تم حفظ اللغز. اضغط «نشر للجميع» ليظهر للمستخدمين.";drawAdm()}
+async function admPub(){
+  const t=localStorage.getItem(TKK);if(!t)return tst("احفظ التوكن أولاً.");
+  tst("جارٍ النشر…");
+  try{
+    const g=await ghGet(t),body={message:"Update puzzles",branch:GH.b,content:btoa(unescape(encodeURIComponent(JSON.stringify({v:1,items:ADM.items},null,1))))};
+    if(g.sha)body.sha=g.sha;
+    const r=await fetch(API,{method:"PUT",headers:{...hdr(t),"Content-Type":"application/json"},body:JSON.stringify(body)});
+    if(!r.ok)throw new Error(r.status);
+    const j=await r.json();ADM.sha=j.content.sha;ADM.draft=false;localStorage.removeItem(DRK);
+    localStorage.setItem(CUK,JSON.stringify(ADM.items));cuApply(ADM.items);
+    ADM.msg="✅ تم النشر. ستصل الألغاز لجميع المستخدمين خلال بضع دقائق.";drawAdm();drawHome()
+  }catch(e){tst("❌ فشل النشر ("+e.message+"). تأكد من التوكن وصلاحياته.")}}
+pAd.addEventListener("click",e=>{
+  const b=e.target.closest("[data-ad]");if(!b)return;const a=b.dataset.ad,i=b.dataset.i;
+  if(a=="new"){ADM.ed={d:1,ic:"🧠"};ADM.img="";drawAdm()}
+  else if(a=="edit"){const it=ADM.items.find(x=>x.id==i);if(it){ADM.ed=JSON.parse(JSON.stringify(it));ADM.img=it.img||"";drawAdm()}}
+  else if(a=="del"){if(confirm("حذف هذا اللغز؟")){ADM.items=ADM.items.filter(x=>x.id!=i);ADM.draft=true;saveDraft();drawAdm()}}
+  else if(a=="save")admSave();
+  else if(a=="cancel"){ADM.ed=null;drawAdm()}
+  else if(a=="noimg"){ADM.img="";$("aPv").innerHTML=""}
+  else if(a=="pub")admPub();
+  else if(a=="exp"){const u=URL.createObjectURL(new Blob([JSON.stringify({v:1,items:ADM.items},null,1)],{type:"application/json"})),l=document.createElement("a");l.href=u;l.download="puzzles.json";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+  else if(a=="reload"){try{localStorage.removeItem(DRK)}catch(x){}ADM.draft=false;ADM.loaded=true;admInit()}
+  else if(a=="toksave"){const v=$("aTok").value.trim();if(v){localStorage.setItem(TKK,v);tst("تم حفظ التوكن");ADM.loaded=true;admInit()}}
+  else if(a=="tokdel"){localStorage.removeItem(TKK);drawAdm()}
+  else if(a=="off"){localStorage.removeItem("rd_admin");drawMenu();location.hash=""}
+});
+pAd.addEventListener("change",async e=>{if(e.target.id=="aImg"&&e.target.files[0]){ADM.img=await admImg(e.target.files[0]);$("aPv").innerHTML=ADM.img?`<img src="${ADM.img}" style="width:44px;height:44px;border-radius:8px">`:""}});
+addEventListener("hashchange",()=>{const a=HASH()=="admin";pAd.hidden=!a;if(a){$("p5").hidden=true;$("ttl").textContent="🛠️ إدارة الألغاز";if(!isAdm()){location.hash="";return}if(!ADM.loaded){ADM.loaded=true;admInit()}else drawAdm()}});
+let tp=0,tt=0;
+document.addEventListener("click",e=>{if(!e.target.closest("#uVer"))return;const n=Date.now();tp=n-tt<1500?tp+1:1;tt=n;if(tp>=5){tp=0;try{localStorage.setItem("rd_admin","1")}catch(x){}drawMenu();tst("🛠️ تم تفعيل وضع الإدارة — ستجده في القائمة الجانبية.")}});
+const _dm4=drawMenu;
+drawMenu=function(){_dm4();if(isAdm()){const g=$("sb").querySelector('a[href="#get"]');if(g)g.insertAdjacentHTML("beforebegin",`<a href="#admin" class="${HASH()=="admin"?"on":""}"><span>🛠️</span>إدارة الألغاز</a>`)}};
+}
 drawHome();drawMenu();
 if(HASH()=="ready"||/^puzzle-rdy/.test(HASH())){curPid=null;route();listRoute();duelBtnUpd()}
 if(HASH()=="sj")sjDraw();
@@ -3355,6 +3537,8 @@ if(EMB)tapFix(document);else tapFix($("dv"));
 /* ===== PWA: install to home screen ===== */
 (function(){
   if(window.top!==window.self)return;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e;dispatchEvent(new Event('bipready'))});
+  addEventListener('appinstalled',()=>{window.__bip=null;dispatchEvent(new Event('bipready'))});
   if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     const had=!!navigator.serviceWorker.controller;let shown=false;
     const ar=()=>{const b=document.getElementById('lg');return !b||b.textContent.trim()==='EN'};
