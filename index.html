@@ -3372,17 +3372,28 @@ if(!EMB&&window.top===window.self){
 }
 
 /* ===== v23: updates page (what's new + update check + install) ===== */
-const APP_VER="2026.12.21";
+const APP_VER="2026.12.22";
 if(!EMB&&window.top===window.self){
 const NEWS=[
- {v:APP_VER,ar:["ألغاز جديدة تصلك تلقائياً من الموقع دون الحاجة لتحديث التطبيق."],en:["New puzzles now arrive automatically, no app update needed."]},
+ {v:APP_VER,ar:["التحديثات والألغاز الجديدة لا تظهر الآن إلا بعد الضغط على زر التحديث."],en:["Updates and new puzzles now appear only after you tap Update."]},
  {v:"2026.12.20",ar:["ألغاز ذكاء جديدة: أُضيف 10 ألغاز ذهنية بمستويات مختلفة.","تم توضيح سؤال لغز «الأوزان الأربعة» وشرح حلّه.","صفحة «التحديثات» الجديدة: اعرف ما الجديد، وتحقق من وجود تحديث، وثبّت التطبيق."],en:["New brain teasers: 10 new riddles at different levels.","The “Four weights” question is now clearer, with a better explanation.","New “Updates” page: see what's new, check for updates and install the app."]},
  {v:"",ar:["ثلاثة تلميحات متدرجة لكل لغز، وكل تلميح يعطيك الخطوة التالية من وضعك الحالي.","نجوم لكل لغز، وتحدي اليوم مع سلسلة الأيام 🔥.","حلبة الألغاز تحفظ تقدمك وتعرض نافذة المتابعة عند العودة.","تفتح اللعبة دائماً على الصفحة الرئيسية."],en:["Three progressive hints per puzzle, each giving the next step from where you are.","Stars for every puzzle and a daily challenge with a 🔥 streak.","The Puzzle Arena saves your progress and offers to continue when you return.","The game always opens on the home page."]}
 ];
 try{if(localStorage.getItem("rd_seen_ver")===null)localStorage.setItem("rd_seen_ver",localStorage.length?"0":APP_VER)}catch(e){}
 const unseen=()=>{try{const v=localStorage.getItem("rd_seen_ver");return v!==null&&v!==APP_VER}catch(e){return false}};
 const pU=document.createElement("section");pU.className="card";pU.id="pU";pU.hidden=true;$("p10").after(pU);
-const chkUpd=async()=>{try{const r=await fetch("index.html?_="+Date.now(),{cache:"no-store"});const m=(await r.text()).match(/const APP_VER="([^"]+)"/);return m?m[1]:null}catch(e){return null}};
+const chkVer=async()=>{try{const r=await fetch("index.html?_="+Date.now(),{cache:"no-store"});const m=(await r.text()).match(/const APP_VER="([^"]+)"/);return m?m[1]:null}catch(e){return null}};
+/* updates are applied only on user request */
+const freshGet=u=>fetch(u+(u.includes("?")?"&":"?")+"fresh="+Date.now(),{cache:"no-store"});
+const pzChanged=async()=>{try{const old=await(await caches.open("rd-app")).match(RAW.split("?")[0]);if(!old)return false;const r=await freshGet(RAW);return r.ok&&(await r.text())!==(await old.text())}catch(e){return false}};
+const chkUpd=async()=>{const v=await chkVer();return v===APP_VER&&await pzChanged()?v+"+":v};
+window.rdHasUpdate=async()=>{const v=await chkUpd();return v!==null&&v!==APP_VER};
+window.rdApply=async()=>{try{if(window.caches){const c=await caches.open("rd-app");
+const page=await freshGet("index.html");if(!page.ok)throw 0;
+const pz=await freshGet(RAW).catch(()=>null);
+await c.put(new URL("index.html",location.href).href,page);
+if(pz&&pz.ok)await c.put(new URL(RAW.split("?")[0],location.href).href,pz)}
+location.reload()}catch(e){alert(document.getElementById("lg")?.textContent.trim()==="EN"?"تعذّر التحديث، تأكد من اتصالك بالإنترنت.":"Update failed. Check your connection.")}};
 const insCard=()=>{
   const st=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   return `<h3>📲 ${A("تثبيت التطبيق","Install the app")}</h3>`+(st?`<p>✅ ${A("التطبيق مثبّت على جهازك.","The app is installed on your device.")}</p>`
@@ -3401,7 +3412,7 @@ function drawUpd(){
 addEventListener("hashchange",()=>{const u=HASH()=="updates";pU.hidden=!u;if(u){$("p5").hidden=true;$("ttl").textContent=A("التحديثات","Updates");drawUpd()}});
 addEventListener("bipready",()=>{const c=$("uIn");if(c&&!pU.hidden)c.innerHTML=insCard()});
 document.addEventListener("click",e=>{
-  if(e.target.closest("#uUpd")){try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update())}catch(x){}setTimeout(()=>{location.href=location.pathname+"?v="+Date.now()},300)}
+  if(e.target.closest("#uUpd")){window.rdApply()}
   else if(e.target.closest("#uIns")){const b=window.__bip;if(b){b.prompt();Promise.resolve(b.userChoice).catch(()=>{}).then(()=>{window.__bip=null;const c=$("uIn");if(c)c.innerHTML=insCard()})}}
 });
 const _dm3=drawMenu;
@@ -3540,17 +3551,17 @@ if(EMB)tapFix(document);else tapFix($("dv"));
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e;dispatchEvent(new Event('bipready'))});
   addEventListener('appinstalled',()=>{window.__bip=null;dispatchEvent(new Event('bipready'))});
   if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-    const had=!!navigator.serviceWorker.controller;let shown=false;
     const ar=()=>{const b=document.getElementById('lg');return !b||b.textContent.trim()==='EN'};
-    navigator.serviceWorker.addEventListener('controllerchange',()=>{
-      if(!had||shown)return;shown=true;
+    const notify=async()=>{
+      if(document.getElementById('updBar')||!window.rdHasUpdate||!(await window.rdHasUpdate())||document.getElementById('updBar'))return;
       const u=document.createElement('div');u.id='updBar';
       u.innerHTML='<span>'+(ar()?'يوجد تحديث جديد للعبة ✨':'A new version is available ✨')+'</span><button>'+(ar()?'تحديث':'Update')+'</button>';
-      u.querySelector('button').onclick=()=>location.reload();
+      u.querySelector('button').onclick=()=>window.rdApply();
       document.body.appendChild(u);
-    });
-    addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{
-      const chk=()=>r.update().catch(()=>{});
+    };
+    addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{
+      const chk=()=>{r.update().catch(()=>{});notify()};
+      chk();
       document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
       setInterval(chk,36e5);
     }).catch(()=>{}));

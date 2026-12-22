@@ -1,31 +1,43 @@
-const CACHE = 'puzzles-v7';
-const SHELL = ['./', './index.html', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
+/* النسخة المحفوظة تبقى كما هي حتى يضغط المستخدم «تحديث» */
+const CACHE='rd-app'; /* لا تغيّر هذا الاسم: index.html يستخدمه */
+const ASSETS=['manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png'];
+const FONTS=/fonts\.(googleapis|gstatic)\.com$/;
+const PAGE=new URL('index.html',self.registration.scope).href;
 
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+self.addEventListener('install',e=>{
+  e.waitUntil((async()=>{
+    const c=await caches.open(CACHE);
+    if(!await c.match(PAGE)){
+      const r=await fetch(PAGE,{cache:'no-store'});
+      if(!r.ok)throw new Error('install failed');
+      await c.put(PAGE,r);
+    }
+    await c.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})));
+    await self.skipWaiting();
+  })());
 });
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys()
-    .then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()));
-});
-self.addEventListener('fetch', e => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  // pages: network first, fall back to cache (works offline)
-  if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => {
-      const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return r;
-    }).catch(() => caches.match('./index.html')));
-    return;
-  }
-  // everything else (icons, fonts): cache first, then network and store
-  if (url.origin === location.origin || /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
-    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
-      if (r && (r.ok || r.type === 'opaque')) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
-      return r;
-    }).catch(() => hit)));
-  }
+self.addEventListener('activate',e=>e.waitUntil(
+  caches.keys()
+    .then(ks=>Promise.all(ks.filter(k=>k.startsWith('puzzles-')).map(k=>caches.delete(k))))
+    .then(()=>self.clients.claim())
+));
+
+self.addEventListener('fetch',e=>{
+  const req=e.request,url=new URL(req.url);
+  if(req.method!=='GET'||url.hostname==='api.github.com'||url.searchParams.has('fresh'))return;
+  const bare=url.origin+url.pathname;
+  const isPuzzles=url.pathname.endsWith('/puzzles.json');
+  const isPage=bare===PAGE||bare===self.registration.scope;
+  const isFont=FONTS.test(url.hostname);
+  if(!isPuzzles&&!isFont&&url.origin!==location.origin)return;
+  if(isPage&&url.searchParams.has('_'))return; /* فحص وجود تحديث */
+  const key=isPage?PAGE:isFont?req.url:bare;
+  e.respondWith((async()=>{
+    const c=await caches.open(CACHE);
+    const hit=await c.match(key);
+    if(hit)return hit;
+    const r=await fetch(req);
+    if(r.ok||(isFont&&r.type==='opaque'))await c.put(key,r.clone());
+    return r;
+  })());
 });
