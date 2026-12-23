@@ -14,6 +14,24 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ألغاز الأعواد والعملات | Matchstick & Coin Puzzles</title>
+<meta name="description" content="ألغاز أعواد كبريت وعملات وألغاز منطقية بتحديات يومية ومباريات بين الأصدقاء. Matchstick, coin and logic puzzles.">
+<link rel="canonical" href="https://puzzle-alk.github.io/Puzzle/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ألغاز الأعواد والعملات">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="ألغاز الأعواد والعملات | Matchstick &amp; Coin Puzzles">
+<meta property="og:description" content="العب ألغاز الأعواد والعملات والألغاز المنطقية، وتحدَّ أصدقاءك. Play matchstick and coin puzzles and challenge your friends.">
+<meta property="og:url" content="https://puzzle-alk.github.io/Puzzle/">
+<meta property="og:image" content="https://puzzle-alk.github.io/Puzzle/icons/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ألغاز الأعواد والعملات">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ألغاز الأعواد والعملات | Matchstick &amp; Coin Puzzles">
+<meta name="twitter:description" content="العب ألغاز الأعواد والعملات وتحدَّ أصدقاءك.">
+<meta name="twitter:image" content="https://puzzle-alk.github.io/Puzzle/icons/og-image.png">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#faf6ee;--card:#fff;--tx:#2b2118;--mu:#7a6a58;--ac:#c2410c;--wood:#d9a441;--head:#c0262d;--gh:#d8cfc0;--b1:#2563eb;--b2:#e0a100;--ok:#15803d;
@@ -559,7 +577,7 @@ body.emb .rdnav,body.emb .rdhelp,body.emb #p7.rdyp #pgame [data-a=sol],body.aren
 <body>
 <div class="app"><aside id="sb" class="sb"></aside><div class="ov" id="ov" hidden></div>
 <main>
-<header class="top"><button id="mn" aria-label="menu">☰</button><button id="bk" hidden></button><h1 id="ttl"></h1><button id="chg" hidden></button><button id="fsb" hidden></button><button id="duelbtn" hidden></button><button id="lg">EN</button></header>
+<header class="top"><button id="mn" aria-label="menu">☰</button><button id="bk" hidden></button><h1 id="ttl"></h1><button id="chg" hidden></button><button id="fsb" hidden></button><button id="duelbtn" hidden></button><button id="snd" type="button"></button><button id="lg">EN</button></header>
 <div class="tabs" id="nav" style="display:none"><button id="t0"></button><button id="t1"></button><button id="t2"></button><button id="t3"></button><button id="t4"></button></div>
 <section class="card" id="p0">
 <p class="task" id="task0"></p>
@@ -1366,7 +1384,7 @@ let CW=480,CH=300,clip=null,autoFit=true,PPU=1,ZM=100;
 const Hs=[],Fu=[];
 const snapH=()=>({w:cpy(W),cw:CW,ch:CH});
 const hpush=()=>{Hs.push(snapH());if(Hs.length>80)Hs.shift();Fu.length=0;syncUI()};
-const ST0={url:"",lang:"",theme:"auto",fs:100,manual:false,snap:false,grid:false,cc:true,ra:false,afs:true};
+const ST0={url:"",lang:"",theme:"auto",fs:100,manual:false,snap:false,grid:false,cc:true,ra:false,afs:true,snd:true,vib:true};
 let ST=Object.assign({},ST0);
 try{const o=JSON.parse(localStorage.getItem("settings_v1")||"{}");if(o&&typeof o=="object")Object.keys(ST0).forEach(k=>{if(typeof o[k]==typeof ST0[k])ST[k]=o[k]})}catch(e){}
 const saveST=()=>{try{localStorage.setItem("settings_v1",JSON.stringify(ST))}catch(e){}};
@@ -2332,8 +2350,9 @@ $("cl").addEventListener("click",ev=>{
   if(ST.cc&&W.length){ev.stopImmediatePropagation();const t=T[L];uiConfirm(t.clq,{icon:"🧹",title:t.dlgClrT,ok:t.dlgClrOk,danger:1}).then(ok=>{if(ok){b.dataset.ok="1";b.click()}})}
 },true);
 /* settings page */
+function sndBtn(){const b=$("snd");if(!b)return;const on=ST.snd||ST.vib,t=T[L];b.textContent=on?"🔊":"🔇";b.setAttribute("aria-label",on?t.sndOff:t.sndOn);b.title=on?t.sndOff:t.sndOn;b.setAttribute("aria-pressed",on?"true":"false")}
 function applySettings(){
-  const r=document.documentElement;
+  const r=document.documentElement;sndBtn();
   if(ST.theme=="light"||ST.theme=="dark")r.setAttribute("data-theme",ST.theme);else r.removeAttribute("data-theme");
   r.style.fontSize=ST.fs==100?"":ST.fs+"%";
   document.body.classList.toggle("manual",!!ST.manual);
@@ -2342,6 +2361,8 @@ function applySettings(){
   if(!ST.manual){autoFit=true;ZM=100;$("zm").value=100}
   CB.draw();
 }
+Object.assign(T.ar,{setG4:"الأصوات والاهتزاز",setSnd:"الأصوات",setSndD:"نغمة قصيرة عند الضغط والفوز والخطأ.",setVib:"الاهتزاز",setVibD:"اهتزاز خفيف في الجوال (لا يعمل في بعض الأجهزة مثل iPhone).",sndOff:"كتم الأصوات والاهتزاز",sndOn:"تشغيل الأصوات والاهتزاز"});
+Object.assign(T.en,{setG4:"Sound & vibration",setSnd:"Sounds",setSndD:"Short tones for taps, wins and mistakes.",setVib:"Vibration",setVibD:"Light haptic feedback on phones (not supported on some devices, e.g. iPhone).",sndOff:"Mute sounds & vibration",sndOn:"Turn on sounds & vibration"});
 function drawSettings(){
   const t=T[L],p=$("p8");
   const row=(l,c,d)=>`<label class="srow"><span><b>${l}</b>${d?`<small>${d}</small>`:""}</span>${c}</label>`;
@@ -2350,14 +2371,21 @@ function drawSettings(){
   p.innerHTML=`<h2 class="sh">⚙️ ${t.setT}</h2><p class="small">${t.setN}</p>
   <div class="sg"><h3>${t.setG1}</h3>${row(t.setLang,sel("stl",[["ar","العربية"],["en","English"]],L))}${row(t.setTheme,sel("stt",[["auto",t.thA],["light",t.thL],["dark",t.thD]],ST.theme))}${row(t.setFs,sel("stf",[[90,"90%"],[100,"100%"],[115,"115%"],[130,"130%"]],ST.fs))}${row(t.setRm,chk("stra",ST.ra),t.setRmD)}</div>
   <div class="sg"><h3>${t.setG2}</h3>${row(t.setMan,chk("stm",ST.manual),t.setManD)}${row(t.setSnap,chk("sts",ST.snap),t.setSnapD)}${row(t.setGrid,chk("stg",ST.grid))}${row(t.setCc,chk("stc",ST.cc))}</div>
+  <div class="sg"><h3>🔊 ${t.setG4}</h3>${row(t.setSnd,chk("stsnd",ST.snd),t.setSndD)}${row(t.setVib,chk("stvib",ST.vib),t.setVibD)}</div>
   <div class="sg"><h3>${t.sjT}</h3>${row(t.setAfs,chk("stafs",ST.afs),t.setAfsD)}</div>
   <div class="sg"><h3>${t.setG3}</h3><p class="small">${t.setDelD}</p><div class="btnrow"><button class="dg" id="stdel">🗑 ${t.setDel}</button><button id="strs">↺ ${t.setRs}</button></div></div>`;
 }
 $("p8").addEventListener("change",e=>{
   const id=e.target.id,v=e.target.type=="checkbox"?e.target.checked:e.target.value;
   if(id=="stl"){L=v;ST.lang=v;saveST();lang();return}
-  if(id=="stt")ST.theme=v;else if(id=="stf")ST.fs=+v;else if(id=="stra")ST.ra=v;else if(id=="stm")ST.manual=v;else if(id=="sts")ST.snap=v;else if(id=="stg")ST.grid=v;else if(id=="stc")ST.cc=v;else if(id=="stafs")ST.afs=v;else return;
+  if(id=="stt")ST.theme=v;else if(id=="stf")ST.fs=+v;else if(id=="stra")ST.ra=v;else if(id=="stm")ST.manual=v;else if(id=="sts")ST.snap=v;else if(id=="stg")ST.grid=v;else if(id=="stc")ST.cc=v;else if(id=="stafs")ST.afs=v;else if(id=="stsnd"){ST.snd=v;if(v&&window.rdFx)rdFx.play("tap")}else if(id=="stvib"){ST.vib=v;if(v&&window.rdFx)rdFx.buzz(30)}else return;
   saveST();applySettings();
+});
+window.rdFxState=()=>({snd:!!ST.snd,vib:!!ST.vib});
+$("snd").addEventListener("click",()=>{
+  const on=ST.snd||ST.vib;ST.snd=ST.vib=!on;saveST();sndBtn();
+  if($("p8")&&!$("p8").hidden)drawSettings();
+  if(!on&&window.rdFx){rdFx.play("on");rdFx.buzz(30)}
 });
 $("p8").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
@@ -2377,7 +2405,7 @@ const _dm20=drawMenu;
 drawMenu=function(){_dm20();const t=T[L],h=HASH(),A=(k,ic,tx)=>`<a href="#${k}" class="${h==k?"on":""}"><span>${ic}</span>${E(tx)}</a>`;
   $("sb").insertAdjacentHTML("beforeend",`<div class="sec">${E(t.mnGames)}</div>`+A("sj","🎯",t.sjT)+`<div class="sec">${E(t.mnSite)}</div>`+A("get","⬇️",t.getT)+A("settings","⚙️",t.setT))};
 const _lang20=lang;
-lang=function(){_lang20();$("lg").hidden=true;drawMenu();settingsRoute()};
+lang=function(){_lang20();$("lg").hidden=true;drawMenu();settingsRoute();sndBtn()};
 $("lg").hidden=true;
 /* v21: download / import page */
 const PUZZLES_URL="";/* ← ضع هنا رابط ملف الألغاز (.json) لتنزيله من صفحة «تنزيل واستيراد» */
@@ -3396,7 +3424,7 @@ if(!EMB&&window.top===window.self){
 }
 
 /* ===== v23: updates page (what's new + update check + install) ===== */
-const APP_VER="2026.12.24";
+const APP_VER="2026.12.25";
 if(!EMB&&window.top===window.self){
 const NEWS=[
  {v:APP_VER,ar:["أقسام أسئلة جديدة: معلومات عامة، شخصيات، حضارات، جغرافيا وديناصورات.","استبدلنا الألغاز المكررة بألغاز جديدة."],en:["New quiz sections: general knowledge, figures, civilizations, geography and dinosaurs.","Repeated puzzles were replaced."]},
@@ -3567,6 +3595,83 @@ if(HASH()=="ready"||/^puzzle-rdy/.test(HASH())){curPid=null;route();listRoute();
 if(HASH()=="sj")sjDraw();
 })();
 if(EMB)tapFix(document);else tapFix($("dv"));
+</script>
+<script>
+/* ===== FX: sounds & haptics (WebAudio, no files; can be muted from the header or settings) ===== */
+(function(){
+  if(window.top!==window.self){window.rdFx={play(){},buzz(){}};return}
+  let ctx=null;
+  const st=()=>{try{return window.rdFxState?window.rdFxState():{snd:true,vib:true}}catch(e){return{snd:true,vib:true}}};
+  function ac(){
+    if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{ctx=new C()}catch(e){return null}}
+    if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+    return ctx;
+  }
+  function tone(c,f,t,d,type,v,to){
+    const o=c.createOscillator(),g=c.createGain(),t0=c.currentTime+t;
+    o.type=type||'sine';o.frequency.setValueAtTime(f,t0);
+    if(to)o.frequency.exponentialRampToValueAtTime(to,t0+d);
+    g.gain.setValueAtTime(0.0001,t0);
+    g.gain.exponentialRampToValueAtTime(v||.08,t0+.012);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+d);
+    o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+d+.03);
+  }
+  const SND={
+    tap:c=>tone(c,640,0,.045,'sine',.05,420),
+    on:c=>{tone(c,523,0,.08,'sine',.07);tone(c,784,.08,.12,'sine',.07)},
+    win:c=>{[523,659,784,1047].forEach((f,i)=>tone(c,f,i*.09,.22,'triangle',.09));tone(c,1319,.4,.4,'sine',.07)},
+    bad:c=>{tone(c,220,0,.16,'square',.05,165);tone(c,165,.15,.22,'square',.05,110)}
+  };
+  const VIB={tap:8,on:25,win:[40,50,40,50,90],bad:[70,45,70]};
+  const api=window.rdFx={
+    play(n){
+      const s=st();
+      if(s.snd&&!document.hidden){const c=ac();if(c&&SND[n])try{SND[n](c)}catch(e){}}
+      if(s.vib&&VIB[n])api.buzz(VIB[n]);
+    },
+    buzz(p){try{if(st().vib&&navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+  };
+  /* taps */
+  let lastIn=0;
+  const TAPS='button,a[href],.stick,.slot,.cup,.grp,select,[data-d],[data-ad]';
+  document.addEventListener('pointerdown',e=>{
+    lastIn=Date.now();
+    const s=st();if(s.snd)ac();
+    const t=e.target.closest&&e.target.closest(TAPS);
+    if(!t||t.disabled||t.id==='snd')return;
+    api.play('tap');
+  },true);
+  document.addEventListener('keydown',()=>{lastIn=Date.now()},true);
+  /* wins & mistakes: watch what the games already render, so every puzzle is covered */
+  const BAD=/انتبه|انتهت النقلات|ليس بعد|لا توجد حركات|حاول مرة|Out of moves|Not yet|No moves left|Oops|try again/i;
+  let lastFx=0;
+  const fire=n=>{const t=Date.now();if(t-lastFx<1500)return;lastFx=t;api.play(n)};
+  const user=()=>Date.now()-lastIn<3000;
+  function scan(n){
+    if(!n||n.nodeType!==1)return;
+    if(n.matches('.msg.ok')||n.querySelector('.msg.ok')){if(user())fire('win');return}
+    if(n.matches('.sjdlg.okd,.sov.win,#cf')||n.querySelector('.sjdlg.okd,.sov.win')){fire('win');return}
+    if(n.matches('.sjdlg.bad,.sov.lose')||n.querySelector('.sjdlg.bad,.sov.lose')){fire('bad');return}
+    const m=n.matches('.msg')?n:n.closest('.msg');
+    if(m&&user()&&BAD.test(m.textContent))fire('bad');
+  }
+  const mo=new MutationObserver(list=>{
+    for(const r of list){
+      if(r.type==='attributes'){
+        const t=r.target;
+        if(t.classList.contains('ok')&&t.classList.contains('msg')){if(user())fire('win')}
+        else if(t.classList.contains('win')&&t.classList.contains('sov'))fire('win');
+        else if(t.classList.contains('lose')&&t.classList.contains('sov'))fire('bad');
+      }else if(r.type==='childList'){r.addedNodes.forEach(scan)}
+      else if(r.type==='characterData'){
+        const p=r.target.parentElement,m=p&&p.closest('.msg');
+        if(m){if(m.classList.contains('ok')){if(user())fire('win')}else if(user()&&BAD.test(m.textContent))fire('bad')}
+      }
+    }
+  });
+  const go=()=>mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class'],characterData:true});
+  if(document.body)go();else addEventListener('DOMContentLoaded',go);
+})();
 </script>
 <script>
 /* ===== PWA: install to home screen ===== */
